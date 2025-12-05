@@ -1,0 +1,55 @@
+[gd_scene load_steps=11 format=3 uid="uid://db20bjle8p0ly"]
+
+[ext_resource type="Script" uid="uid://dqntdv52gm78u" path="res://Entity.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://48ab5ygiou7w" path="res://move_component.gd" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://blje82a2xhl8f" path="res://PlayerInputManager.gd" id="3_hqtel"]
+[ext_resource type="Texture2D" uid="uid://dhfbv88p5w70c" path="res://icon.svg" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://cb04piqa1ns1a" path="res://crosshair.gd" id="5_sweqy"]
+[ext_resource type="Script" uid="uid://cqdtl42q22lxh" path="res://aim_manager.gd" id="6_2hs0m"]
+[ext_resource type="Script" uid="uid://bhwvlcv0pviim" path="res://gun.gd" id="7_1jxqw"]
+[ext_resource type="PackedScene" uid="uid://csa4onpo08x0d" path="res://Proj.tscn" id="8_dw050"]
+
+[sub_resource type="Resource" id="Resource_dw050"]
+script = ExtResource("7_1jxqw")
+paint_size = 0
+metadata/_custom_type_script = "uid://bhwvlcv0pviim"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
+size = Vector2(15, 15)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 320
+collision_mask = 15
+motion_mode = 1
+script = ExtResource("1_onrkg")
+
+[node name="CrosshairComponent" type="Sprite2D" parent="."]
+position = Vector2(300, 0)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_i3pqv")
+script = ExtResource("5_sweqy")
+aim_offset = 180.0
+
+[node name="MoveComponent" type="Node2D" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("2_i3pqv")
+body = NodePath("..")
+
+[node name="InputSystem" type="Node" parent="." node_paths=PackedStringArray("mover", "crosshair", "shooter")]
+script = ExtResource("3_hqtel")
+mover = NodePath("../MoveComponent")
+crosshair = NodePath("../CrosshairComponent")
+shooter = NodePath("../ShootComponet")
+
+[node name="ShootComponet" type="Node2D" parent="."]
+script = ExtResource("6_2hs0m")
+isDark = true
+data = SubResource("Resource_dw050")
+proj = ExtResource("8_dw050")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_hqtel")
